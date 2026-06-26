@@ -1,0 +1,26 @@
+// config.h.example - copy this file to config.h and fill in your own values.
+// config.h is .gitignore'd so your secrets never leave your machine.
+
+#pragma once
+
+// --- WiFi -------------------------------------------------------------------
+#define WIFI_SSID      "your-wifi-ssid"
+#define WIFI_PASSWORD  "your-wifi-password"
+
+// --- MQTT broker (TLS) ------------------------------------------------------
+#define MQTT_HOST       "test.mosquitto.org"   // your TLS-enabled broker
+#define MQTT_PORT       8883                    // standard MQTT-over-TLS port
+#define MQTT_USER       ""                      // leave "" for anonymous brokers
+#define MQTT_PASSWORD   ""
+#define MQTT_TOPIC      "fluidwire/sensors/dht22"
+
+// --- Broker CA certificate --------------------------------------------------
+// Paste the PEM of the CA that signed your broker's server certificate. The
+// ESP32 validates the broker against this on every connect. Swap in the CA for
+// your own broker (e.g. Let's Encrypt ISRG Root X1, or your self-signed CA).
+// Keep the BEGIN/END lines and the embedded newlines intact.
+static const char *MQTT_CA_CERT = R"CERT(
+-----BEGIN CERTIFICATE-----
+PASTE-YOUR-BROKER-CA-CERTIFICATE-HERE
+-----END CERTIFICATE-----
+)CERT";
